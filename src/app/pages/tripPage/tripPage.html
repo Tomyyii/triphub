@@ -1,2 +1,52 @@
-<p>tripPage works!</p>,
-<a routerLink="/dashboard/createtrip">Crear Viaje</a>
+<div class="p-6">
+
+  <h1 class="text-2xl font-bold mb-6">
+    Mis viajes
+  </h1>
+
+  <!-- Contenedor de viajes -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+    @for (viaje of viajes(); track viaje.id) {
+
+      <div
+        class="bg-white rounded-xl shadow-md border border-[#C2A878]
+               p-5 cursor-pointer hover:shadow-lg transition">
+
+        <h2 class="text-xl font-semibold text-[#355834]">
+          {{ viaje.destino.ciudad }}
+        </h2>
+
+        <p>
+          {{ viaje.fechaInicio }}
+        </p>
+
+        <p>
+          {{ viaje.fechaFinalizacion }}
+        </p>
+
+        <p class="text-sm text-gray-500">
+          {{ viaje.estado }}
+        </p>
+
+      </div>
+
+    } @empty {
+      <p class="text-gray-600">
+        Todavía no tenés viajes registrados.
+      </p>
+    }
+
+  </div>
+
+  <!-- Botón crear viaje -->
+  <div class="mt-8">
+    <button
+      routerLink="/dashboard/createtrip"
+      class="bg-[#355834] text-white px-6 py-3 rounded-lg
+             hover:bg-[#14281D] transition">
+      + Crear viaje
+    </button>
+  </div>
+
+</div>

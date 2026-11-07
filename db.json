@@ -159,6 +159,70 @@
         "id": 3430863
       },
       "id": "IEc98ksqOVg"
+    },
+    {
+      "name": "Viaje a miramar",
+      "usuarioId": "1",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2026-11-26",
+      "fechaInicio": "2026-11-20",
+      "estado": "activo",
+      "destino": {
+        "ciudad": "Miramar",
+        "latitud": -38.27161,
+        "longitud": -57.8389,
+        "pais": "Argentina",
+        "id": 3430668
+      },
+      "id": "Qn1UCeSfaa4"
+    },
+    {
+      "name": "bulgarTour",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2026-12-03",
+      "fechaInicio": "2026-11-27",
+      "estado": "activo",
+      "destino": {
+        "ciudad": "Mar del Plata",
+        "latitud": -38.00042,
+        "longitud": -57.5562,
+        "pais": "Argentina",
+        "id": 3430863
+      },
+      "id": "KSNd978a6FM"
+    },
+    {
+      "name": "Vacaciones en españa",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2027-02-26",
+      "fechaInicio": "2027-02-05",
+      "estado": "activo",
+      "destino": {
+        "ciudad": "Madrid",
+        "latitud": 40.4165,
+        "longitud": -3.70256,
+        "pais": "España",
+        "id": 3117735
+      },
+      "id": "dCFHOx6okxk"
+    },
+    {
+      "name": "Vacaciones en Japon",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2026-11-27",
+      "fechaInicio": "2026-11-20",
+      "estado": "activo",
+      "destino": {
+        "ciudad": "Tokio",
+        "latitud": 35.6895,
+        "longitud": 139.69171,
+        "pais": "Japón",
+        "id": 1850147
+      },
+      "id": "nIgItwgqWeE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

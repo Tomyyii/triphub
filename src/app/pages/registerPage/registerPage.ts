@@ -28,7 +28,7 @@ export class RegisterPage {
 
   usuarioModel = signal<registerFormModel>({
     email:"",
-    id:0,
+    id:"",
     birthday:"",
     name:"",
     password:"",
@@ -204,7 +204,7 @@ export class RegisterPage {
   {
     this.usuarioModel.set({
       email:"",
-      id:0,
+      id:"",
       birthday:"",
       name:"",
       password:"",

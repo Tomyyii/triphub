@@ -14,7 +14,7 @@ export interface Viaje{
   estado: estadoViaje;
   transporte: string;
   destino: Destino;
-  usuarioId:number;
+  usuarioId:string;
 
   presupuesto?: Presupuesto;
   gastos?: Gasto[];

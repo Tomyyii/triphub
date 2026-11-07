@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Viaje } from '../../shared/interfaces/viaje.interface';
 import { Usuario } from '../../shared/interfaces/usuario.interface';
+import { Observable } from 'rxjs';
 
 type nuevoViaje = Omit<Viaje,'id'>
 
@@ -42,8 +43,14 @@ export class TripService {
     return this.http.post<Viaje>(this.apiUrl, viaje);
   }
 
-
-
+  obtenerViajesPorId(usuarioId: string)
+  {
+    return this.http.get<Viaje[]>(`${this.apiUrl}`,
+      {
+        params:{ usuarioId }
+      }
+    )
+  }
 
 
 }
