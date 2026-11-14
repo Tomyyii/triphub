@@ -1,0 +1,326 @@
+
+<div class="min-h-screen bg-[#e4c5c5] p-4 md:p-8">
+
+    <div class="w-full max-w-6xl mx-auto bg-[#f1f5f2]
+               rounded-2xl shadow-xl overflow-hidden p-10" >
+
+      @if (cargando()) {
+    <div class="flex justify-center items-center min-h-64">
+      <p class="text-[#355834] font-semibold">
+        Cargando información del viaje...
+      </p>
+    </div>
+  }
+  @else if (error()) {
+    <div class="text-center py-12">
+      <h2 class="text-xl font-semibold text-[#355834]">
+        No se pudo encontrar el viaje.
+      </h2>
+    </div>
+  }
+  @else if (viaje(); as detalle) {
+
+    <!-- INFORMACIÓN GENERAL -->
+    <div class="bg-[#F1F5F2] rounded-2xl overflow-hidden">
+
+      <!-- Imagen -->
+      <img
+        [src]="detalle.imageURL"
+        [alt]="'Imagen de ' + detalle.destino.ciudad"
+        class="w-full h-56 md:h-72 object-cover"
+      >
+
+      <div class="p-5 md:p-8">
+
+        <!-- Estado y navegación -->
+        <div class="flex justify-between items-center mb-4">
+          <span
+            class="px-3 py-1 rounded-full text-sm font-semibold"
+            [class]="detalle.estado === 'activo'
+              ? 'bg-green-100 text-green-700'
+              : 'bg-red-100 text-red-700'">
+
+            {{ detalle.estado === 'activo' ? 'Activo' : 'Cancelado' }}
+
+          </span>
+
+          <span class="text-xs text-[#6E633D]">
+            TRIPHUB / MIS VIAJES
+          </span>
+        </div>
+
+        <!-- Nombre y destino -->
+        <h1 class="text-2xl md:text-3xl font-bold text-[#14281D]">
+          {{ detalle.name }}
+        </h1>
+
+        <div class="flex items-center gap-2 mt-2 text-[#355834]">
+          <span>📍</span>
+          <p>
+            {{ detalle.destino.ciudad }},
+            {{ detalle.destino.pais }}
+          </p>
+        </div>
+
+        <!-- Fechas y transporte -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+
+          <div class="bg-white rounded-xl p-4">
+            <p class="text-sm text-[#6E633D]">
+              Fecha de inicio
+            </p>
+            <p class="font-semibold text-lg mt-1">
+              {{ detalle.fechaInicio }}
+            </p>
+          </div>
+
+          <div class="bg-white rounded-xl p-4">
+            <p class="text-sm text-[#6E633D]">
+              Fecha de finalización
+            </p>
+            <p class="font-semibold text-lg mt-1">
+              {{ detalle.fechaFinalizacion }}
+            </p>
+          </div>
+
+          <div class="bg-white rounded-xl p-4">
+            <p class="text-sm text-[#6E633D]">
+              Transporte
+            </p>
+            <p class="font-semibold text-lg mt-1">
+              {{ detalle.transporte }}
+            </p>
+          </div>
+
+          <div class="bg-white rounded-xl p-4">
+            <p class="text-sm text-[#6E633D]">
+              Duración
+            </p>
+            <p class="font-semibold text-lg mt-1">
+              {{ calcularDuracion(detalle.fechaInicio, detalle.fechaFinalizacion) }}
+              días
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Resumen -->
+        <div class="border-t border-[#C2A878] mt-5 pt-5">
+
+          <h2 class="text-xl font-semibold text-[#14281D] mb-4">
+            Información del viaje
+          </h2>
+
+          <div class="space-y-3">
+
+            <div class="flex justify-between items-center">
+              <span class="text-[#6E633D]">Presupuesto</span>
+              <span class="font-semibold">
+                @if (detalle.presupuesto) {
+                  {{ detalle.presupuesto.monto }}
+                  {{ detalle.presupuesto.moneda }}
+                } @else {
+                  Sin configurar
+                }
+              </span>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <span class="text-[#6E633D]">Gastos registrados</span>
+              <span class="font-semibold">
+                {{ detalle.gastos?.length ?? 0 }}
+              </span>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <span class="text-[#6E633D]">Actividades</span>
+              <span class="font-semibold">
+                {{ detalle.itinerario?.actividades?.length ?? 0 }}
+              </span>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <span class="text-[#6E633D]">Elementos en la lista</span>
+              <span class="font-semibold">
+                {{ detalle.listaNecesidades?.necesidades?.length ?? 0 }}
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ADMINISTRAR VIAJE -->
+    <section class="mt-8">
+
+      <h2 class="text-xl font-bold text-[#14281D] mb-4">
+        Administrar viaje
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+        <!-- Editar viaje -->
+        <a
+          [routerLink]="['/dashboard/trip', detalle.id, 'edit']"
+          class="bg-white border border-[#C2A878] rounded-xl p-4
+                 hover:shadow-md hover:border-[#355834]
+                 transition cursor-pointer">
+
+          <div class="text-[#355834] text-xl mb-2">✎</div>
+
+          <h3 class="font-semibold text-[#14281D]">
+            Editar viaje
+          </h3>
+
+          <p class="text-sm text-gray-600 mt-2">
+            Modificar fechas, destino y transporte.
+          </p>
+        </a>
+
+        <!-- Lista de necesidades -->
+        <a
+          [routerLink]="['/dashboard/trip', detalle.id, 'needs']"
+          class="bg-white border border-[#C2A878] rounded-xl p-4
+                 hover:shadow-md hover:border-[#355834]
+                 transition cursor-pointer">
+
+          <div class="text-[#355834] text-xl mb-2">☷</div>
+
+          <h3 class="font-semibold text-[#14281D]">
+            Lista de necesidades
+          </h3>
+
+          <p class="text-sm text-gray-600 mt-2">
+            Organizar lo que necesitás llevar.
+          </p>
+        </a>
+
+        <!-- Itinerario -->
+        <a
+          [routerLink]="['/dashboard/trip', detalle.id, 'itinerary']"
+          class="bg-white border border-[#C2A878] rounded-xl p-4
+                 hover:shadow-md hover:border-[#355834]
+                 transition cursor-pointer">
+
+          <div class="text-[#355834] text-xl mb-2">▦</div>
+
+          <h3 class="font-semibold text-[#14281D]">
+            Itinerario
+          </h3>
+
+          <p class="text-sm text-gray-600 mt-2">
+            Crear y administrar actividades.
+          </p>
+        </a>
+
+        <!-- Presupuesto -->
+        <a
+          [routerLink]="['/dashboard/trip', detalle.id, 'budget']"
+          class="bg-white border border-[#C2A878] rounded-xl p-4
+                 hover:shadow-md hover:border-[#355834]
+                 transition cursor-pointer">
+
+          <div class="text-[#355834] text-xl mb-2">▣</div>
+
+          <h3 class="font-semibold text-[#14281D]">
+            Presupuesto y gastos
+          </h3>
+
+          <p class="text-sm text-gray-600 mt-2">
+            Controlar el dinero del viaje.
+          </p>
+        </a>
+
+      </div>
+
+      <!-- Clima -->
+      <a
+        [routerLink]="['/dashboard/trip', detalle.id, 'weather']"
+        class="block bg-white border border-[#C2A878] rounded-xl p-4
+               mt-3 hover:shadow-md hover:border-[#355834]
+               transition cursor-pointer">
+
+        <div class="flex items-center gap-3">
+          <span class="text-[#355834] text-xl">☀</span>
+
+          <h3 class="font-semibold text-[#14281D]">
+            Clima del destino
+          </h3>
+        </div>
+
+        <p class="text-sm text-gray-600 mt-2">
+          Consultar las condiciones climáticas de la ciudad durante el viaje.
+        </p>
+
+      </a>
+
+      <!-- Cancelar viaje -->
+      @if (detalle.estado === 'activo') {
+        <div class="flex justify-end mt-5">
+          <button
+            type="button"
+            (click)="cancelarViaje()"
+            class="text-red-600 font-semibold hover:text-red-800
+                   transition">
+
+            Cancelar viaje
+
+          </button>
+        </div>
+      }
+
+    </section>
+  }
+
+
+@if (modalCancelacion()) {
+
+  <!-- Fondo oscuro -->
+  <div class="fixed inset-0 z-50 flex items-center justify-center
+            bg-black/50 p-4 animate-[fadeIn_0.25s_ease-out]">
+
+    <!-- Ventana emergente -->
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-7
+              text-center animate-[modalAppear_0.4s_ease-out]">
+
+      <!-- Icono -->
+      <div class="mx-auto flex items-center justify-center
+            w-16 h-16 rounded-full bg-green-100 mb-4
+            animate-[iconBounce_0.6s_ease-out]">
+
+        <span class="text-3xl text-green-700">✓</span>
+
+      </div>
+
+      <!-- Mensaje -->
+      <h2 class="text-2xl font-bold text-[#355834] mb-3">
+        ¡Viaje cancelado!
+      </h2>
+
+      <p class="text-gray-600 mb-6">
+        El viaje se canceló correctamente.
+      </p>
+
+      <!-- Botón -->
+      <button
+        type="button"
+        (click)="continuar()"
+        class="bg-[#355834] text-white px-8 py-3 rounded-lg
+               font-semibold hover:bg-[#14281D] transition">
+
+        Continuar
+
+      </button>
+
+    </div>
+  </div>
+
+}
+
+
+
+    </div>
+
+</div>

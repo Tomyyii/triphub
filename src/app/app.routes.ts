@@ -13,6 +13,7 @@ import { CreateTripPage } from './pages/tripPage/createTripPage/createTripPage';
 import { CancelledTripPage } from './pages/tripPage/cancelledTripPage/cancelledTripPage';
 import { CoinsPage } from './pages/coinsPage/coinsPage';
 import { DashboardHomePage } from './pages/dashboardPage/dashboardHomePage/dashboardHomePage';
+import { TripDetail } from './pages/tripPage/tripDetail/tripDetail';
 
 export const routes: Routes = [
 
@@ -35,15 +36,15 @@ export const routes: Routes = [
     children:[
       {
         path:'',
-        component:DashboardHomePage
+        component: DashboardHomePage
       },
       {
         path:'profile',
-        component:ProfilePage
+        component: ProfilePage
       },
       {
         path:'trip',
-        component:TripPage
+        component: TripPage
       },
       {
         path:'schedule',
@@ -51,24 +52,28 @@ export const routes: Routes = [
       },
       {
         path:'destination',
-        component:DestinationsPage
+        component: DestinationsPage
       },
       {
         path:'statistics',
-        component:StatisticsPage
+        component: StatisticsPage
       },
       {
         path:'createtrip',
-        component:CreateTripPage
+        component: CreateTripPage
       },
       {
         path:'cancelledtrip',
         component: CancelledTripPage
+      },
+      {
+        path:'trip/:id',
+        component: TripDetail
       }
     ]
   },
   {
     path:'coins',
-    component:CoinsPage
+    component: CoinsPage
   }
 ];

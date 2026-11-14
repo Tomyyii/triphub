@@ -9,9 +9,18 @@
 
     @for (viaje of viajes(); track viaje.id) {
 
-      <div
+      @if (viaje.estado === 'activo') {
+        <div
+        [routerLink]="['/dashboard/trip',viaje.id]"
         class="bg-white rounded-xl shadow-md border border-[#C2A878]
                p-5 cursor-pointer hover:shadow-lg transition">
+
+          <!-- Imagen del viaje  -->
+        <img
+        [src]="viaje.imageURL"
+        [alt]="'Imagen de' + viaje.destino.ciudad"
+        class="w-full h-48 object-cover"
+        >
 
         <h2 class="text-xl font-semibold text-[#355834]">
           {{ viaje.destino.ciudad }}
@@ -30,6 +39,9 @@
         </p>
 
       </div>
+
+      }
+
 
     } @empty {
       <p class="text-gray-600">

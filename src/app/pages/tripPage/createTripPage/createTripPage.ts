@@ -10,6 +10,8 @@ import { CountryService } from '../../../core/services/countryService';
 import { MyCountry } from '../../../shared/interfaces/country.interface';
 import { City } from '../../../shared/interfaces/cityResponse.interface';
 import { OpenMeteoService } from '../../../core/services/openMeteoService';
+import { PixabayService } from '../../../core/services/pixabayService';
+import { MyPixabayImage } from '../../../shared/interfaces/myPixabay.interface';
 
 interface viajeSimple {
   name:string,
@@ -93,9 +95,17 @@ onSubmit(event: SubmitEvent)
 {
   event.preventDefault();
 
-  submit(this.viajeForm, async () =>{
 
-    const viajeAPost = this.crearViaje();
+
+  submit(this.viajeForm, async () =>{
+    this.buscarImagen();
+  })
+}
+
+
+guardarNuevoViaje()
+{
+  const viajeAPost = this.crearViaje();
     if(!viajeAPost)
     {
       return;
@@ -108,10 +118,6 @@ onSubmit(event: SubmitEvent)
         console.error('Error al postear el viaje', console.error)
       }
     })
-
-  } )
-  this.router.navigate(['/dashboard/trip'])
-
 }
 
 
@@ -140,7 +146,8 @@ crearViaje():Omit<Viaje, 'id'> | null
         fechaFinalizacion:this.viajeModel().fechaFinalizacion,
         fechaInicio:this.viajeModel().fechaInicio,
         estado:'activo',
-        destino: this.destinoModel()
+        destino: this.destinoModel(),
+        imageURL:this.imagenSeleccionada().webformatURL
       }
 }
 
@@ -287,6 +294,78 @@ ngOnDestroy(): void {
     .addTo(this.map)
     .bindPopup(nombreCiudad()!)
   }
+
+
+
+
+  // Logica de las imagenes
+
+  imagenSeleccionada = signal<MyPixabayImage>({
+    id:0,
+    imageHeight:0,
+    imageWidth:0,
+    largeImageURL:'',
+    previewURL:'',
+    tags:'',
+    webformatURL:''
+  })
+
+
+  imagenes = signal<MyPixabayImage[]>([])
+  pixabayService = inject(PixabayService);
+
+  buscarImagen(){
+    const ciudad = this.ciudadSeleccionada();
+
+    if(!ciudad) return;
+
+    this.pixabayService.searchByName(ciudad.name).subscribe({
+      next: (resp) =>
+      {
+        this.imagenes.set(resp)
+
+        if(resp.length === 0) {
+          console.error('No se encontraron imagenes');
+          return;
+        }
+
+        this.seleccionarImagen()
+        this.guardarNuevoViaje()
+        this.modalCreacion.set(true)
+      },
+      error:(error =>{
+        console.error('Error al obtener las imagenes', error)
+      })
+    })
+  }
+
+
+  seleccionarImagen()
+  {
+
+    const imagenes = this.imagenes();
+
+    if(imagenes.length === 0) return;
+
+    const indiceAleatorio = Math.floor(Math.random() * imagenes.length);
+
+    this.imagenSeleccionada.set(imagenes[indiceAleatorio]);
+  }
+
+
+
+  // LOGICA DE ANIMACION DE CREACION DE VIAJE
+
+  modalCreacion = signal(false);
+
+
+  continuar()
+  {
+    this.modalCreacion.set(false);
+    this.router.navigate(['/dashboard/trip']);
+  }
+
+
 }
 
 

@@ -33,108 +33,29 @@
   ],
   "Viajes": [
     {
-      "name": "Vacaciones en Bariloche",
-      "usuarioId": "1",
-      "transporte": "Tren",
-      "fechaFinalizacion": "2026-11-06",
-      "fechaInicio": "2026-10-29",
-      "estado": "activo",
-      "destino": {
-        "ciudad": "Buenos Aires",
-        "latitud": 1,
-        "longitud": 1,
-        "pais": "Argentina",
-        "id": 1
-      },
-      "id": "4IxlkieIYI0"
-    },
-    {
-      "name": "Vacas",
-      "usuarioId": "1",
-      "transporte": "Tren",
-      "fechaFinalizacion": "2026-11-07",
-      "fechaInicio": "2026-10-30",
-      "estado": "activo",
-      "destino": {
-        "ciudad": "Buenos Aires",
-        "latitud": 1,
-        "longitud": 1,
-        "pais": "Argentina",
-        "id": 1
-      },
-      "id": "oHgW6mrXk4g"
-    },
-    {
-      "name": "Vacas",
-      "usuarioId": "1",
-      "transporte": "Tren",
-      "fechaFinalizacion": "2026-11-07",
-      "fechaInicio": "2026-10-30",
-      "estado": "activo",
-      "destino": {
-        "ciudad": "Buenos Aires",
-        "latitud": 1,
-        "longitud": 1,
-        "pais": "Argentina",
-        "id": 1
-      },
-      "id": "bwSI6fqowd4"
-    },
-    {
-      "name": "Vacas",
-      "usuarioId": "1",
-      "transporte": "Tren",
-      "fechaFinalizacion": "2026-11-07",
-      "fechaInicio": "2026-10-30",
-      "estado": "activo",
-      "destino": {
-        "ciudad": "Buenos Aires",
-        "latitud": 1,
-        "longitud": 1,
-        "pais": "Argentina",
-        "id": 1
-      },
-      "id": "ClGLYJBTd4k"
-    },
-    {
-      "name": "bulgarTour",
-      "usuarioId": "1",
+      "name": "Viaje a bariloche",
+      "usuarioId": "eMBI3DJd4IE",
       "transporte": "Avion",
-      "fechaFinalizacion": "2026-12-23",
-      "fechaInicio": "2026-12-12",
-      "estado": "activo",
+      "fechaFinalizacion": "2026-11-20",
+      "fechaInicio": "2026-11-12",
+      "estado": "cancelado",
       "destino": {
-        "ciudad": "Buenos Aires",
-        "latitud": 1,
-        "longitud": 1,
+        "ciudad": "Bariloche",
+        "latitud": -41.14557,
+        "longitud": -71.30822,
         "pais": "Argentina",
-        "id": 1
+        "id": 7647007
       },
-      "id": "-K1GlykGKiA"
+      "imageURL": "",
+      "id": "JVagishjgBs"
     },
     {
       "name": "bulgarTour",
-      "usuarioId": "1",
-      "transporte": "Avion",
-      "fechaFinalizacion": "2026-12-04",
-      "fechaInicio": "2026-11-19",
-      "estado": "activo",
-      "destino": {
-        "ciudad": "Mar del Plata",
-        "latitud": -38.00042,
-        "longitud": -57.5562,
-        "pais": "Argentina",
-        "id": 3430863
-      },
-      "id": "xSMc7TnRuY8"
-    },
-    {
-      "name": "asdasdas",
-      "usuarioId": "1",
+      "usuarioId": "eMBI3DJd4IE",
       "transporte": "Tren",
-      "fechaFinalizacion": "2026-12-02",
-      "fechaInicio": "2026-11-18",
-      "estado": "activo",
+      "fechaFinalizacion": "2026-11-19",
+      "fechaInicio": "2026-11-05",
+      "estado": "cancelado",
       "destino": {
         "ciudad": "Mar del Plata",
         "latitud": -38.00042,
@@ -142,79 +63,16 @@
         "pais": "Argentina",
         "id": 3430863
       },
-      "id": "9RVAcGG5HUs"
+      "imageURL": "https://pixabay.com/get/g7581851b538a641aca49a7ab36873b616b387fd860535dccc1e735663001d0a0bc67e39dde35f4c7f348ca9ba468c031_640.jpg",
+      "id": "jMtao8AVA5E"
     },
     {
-      "name": "bulgarTour",
-      "usuarioId": "1",
-      "transporte": "Barco",
-      "fechaFinalizacion": "2026-11-27",
-      "fechaInicio": "2026-11-13",
-      "estado": "activo",
-      "destino": {
-        "ciudad": "Mar del Plata",
-        "latitud": -38.00042,
-        "longitud": -57.5562,
-        "pais": "Argentina",
-        "id": 3430863
-      },
-      "id": "IEc98ksqOVg"
-    },
-    {
-      "name": "Viaje a miramar",
-      "usuarioId": "1",
+      "name": "Vacas",
+      "usuarioId": "eMBI3DJd4IE",
       "transporte": "Avion",
       "fechaFinalizacion": "2026-11-26",
-      "fechaInicio": "2026-11-20",
-      "estado": "activo",
-      "destino": {
-        "ciudad": "Miramar",
-        "latitud": -38.27161,
-        "longitud": -57.8389,
-        "pais": "Argentina",
-        "id": 3430668
-      },
-      "id": "Qn1UCeSfaa4"
-    },
-    {
-      "name": "bulgarTour",
-      "usuarioId": "eMBI3DJd4IE",
-      "transporte": "Avion",
-      "fechaFinalizacion": "2026-12-03",
-      "fechaInicio": "2026-11-27",
-      "estado": "activo",
-      "destino": {
-        "ciudad": "Mar del Plata",
-        "latitud": -38.00042,
-        "longitud": -57.5562,
-        "pais": "Argentina",
-        "id": 3430863
-      },
-      "id": "KSNd978a6FM"
-    },
-    {
-      "name": "Vacaciones en españa",
-      "usuarioId": "eMBI3DJd4IE",
-      "transporte": "Avion",
-      "fechaFinalizacion": "2027-02-26",
-      "fechaInicio": "2027-02-05",
-      "estado": "activo",
-      "destino": {
-        "ciudad": "Madrid",
-        "latitud": 40.4165,
-        "longitud": -3.70256,
-        "pais": "España",
-        "id": 3117735
-      },
-      "id": "dCFHOx6okxk"
-    },
-    {
-      "name": "Vacaciones en Japon",
-      "usuarioId": "eMBI3DJd4IE",
-      "transporte": "Avion",
-      "fechaFinalizacion": "2026-11-27",
-      "fechaInicio": "2026-11-20",
-      "estado": "activo",
+      "fechaInicio": "2026-11-19",
+      "estado": "cancelado",
       "destino": {
         "ciudad": "Tokio",
         "latitud": 35.6895,
@@ -222,7 +80,127 @@
         "pais": "Japón",
         "id": 1850147
       },
-      "id": "nIgItwgqWeE"
+      "imageURL": "https://pixabay.com/get/g3d03dae3bc053a3128ba177037b308b1a19f3794c498d1228e571df7b9699cf9a7d9a88011804ab438e0b71d60f7e9cb1fdd760524ba58f9c9a54c5a95d54cf2_640.jpg",
+      "id": "0LMcSmHEnD4"
+    },
+    {
+      "name": "bulgarTour",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2026-11-27",
+      "fechaInicio": "2026-11-12",
+      "estado": "cancelado",
+      "destino": {
+        "ciudad": "Sofía",
+        "latitud": 42.69751,
+        "longitud": 23.32415,
+        "pais": "Bulgaria",
+        "id": 727011
+      },
+      "imageURL": "https://pixabay.com/get/g8a8dd7770476e4699949492e490d1bd65007f090cf9726d5b85b1253def99fb58dd58116f1b0af67e93cba1c975febacc32727ee4b0a4c8a4528448b5e48de72_640.jpg",
+      "id": "RD9Is5lAueo"
+    },
+    {
+      "name": "Vacaciones en bariloche",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Tren",
+      "fechaFinalizacion": "2026-12-03",
+      "fechaInicio": "2026-11-26",
+      "estado": "cancelado",
+      "destino": {
+        "ciudad": "Miramar",
+        "latitud": -38.27161,
+        "longitud": -57.8389,
+        "pais": "Argentina",
+        "id": 3430668
+      },
+      "imageURL": "https://pixabay.com/get/g84da635c38c057abcd797f7209466e289c1bd139a091969f9e434d7a250acb7b0f39ed8645a8ed313ad6fdad98871da444253497762fcf6aa1fc792ac2b73026_640.jpg",
+      "id": "U2V9Ndx9tic"
+    },
+    {
+      "name": "Viaje de egresados",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2026-12-06",
+      "fechaInicio": "2026-11-27",
+      "estado": "cancelado",
+      "destino": {
+        "ciudad": "Miramar",
+        "latitud": -38.27161,
+        "longitud": -57.8389,
+        "pais": "Argentina",
+        "id": 3430668
+      },
+      "imageURL": "https://pixabay.com/get/ge689a3d7b1f4a01e8b8f14de8767e02cbd79145e7e545ccee2a45aefb0b04dfda87cffb9b7f9b925b416a3d4c7082467ba62fc1ab5282148ddb224f2d9b92109_640.jpg",
+      "id": "0MMIy-TK_6Q"
+    },
+    {
+      "name": "bulgarTour",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2026-11-27",
+      "fechaInicio": "2026-11-12",
+      "estado": "cancelado",
+      "destino": {
+        "ciudad": "Münster",
+        "latitud": 46.48647,
+        "longitud": 8.26434,
+        "pais": "Suiza",
+        "id": 2659545
+      },
+      "imageURL": "https://pixabay.com/get/g1cb6ea94de6d91a917c4a7704234c471534d4226bf94c124ad3887557f00564285491509ea0098686485258a7a04f730c172d3dad8584758db2e65775407b4a3_640.jpg",
+      "id": "P3NtqWwoEcI"
+    },
+    {
+      "name": "bulgarTour",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2026-12-03",
+      "fechaInicio": "2026-11-26",
+      "estado": "cancelado",
+      "destino": {
+        "ciudad": "Bariloche",
+        "latitud": -41.14557,
+        "longitud": -71.30822,
+        "pais": "Argentina",
+        "id": 7647007
+      },
+      "imageURL": "https://pixabay.com/get/g1348d2434661ad8ac44d39cf2f129f77161b6d00916f58cd3082500b7278172d14bf452ac592a616ba068148ea3a5030a15900cd339fef66c6f0af672c075dbf_640.jpg",
+      "id": "lcAfDI0BZ-A"
+    },
+    {
+      "name": "Vacaciones en bariloche",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2026-11-26",
+      "fechaInicio": "2026-11-04",
+      "estado": "activo",
+      "destino": {
+        "ciudad": "Tierra del Fuego",
+        "latitud": -54,
+        "longitud": -69,
+        "pais": "Argentina",
+        "id": 3834449
+      },
+      "imageURL": "https://pixabay.com/get/g4dbe94cf0a6de44eaf29299a4955cce66a62fa6fe292d712794796f7349c6d68be98db580c949d09913e5728f3446194_640.jpg",
+      "id": "TH_ZIUd_19c"
+    },
+    {
+      "name": "calafate viaje god",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2026-11-27",
+      "fechaInicio": "2026-11-13",
+      "estado": "activo",
+      "destino": {
+        "ciudad": "Calafate",
+        "latitud": -50.34075,
+        "longitud": -72.27682,
+        "pais": "Argentina",
+        "id": 3858677
+      },
+      "imageURL": "https://pixabay.com/get/gf89d36afe458591ee451a346d7c70ac0d7167f392c14021102747990c0fc336de38c40b66883b4bbf55cd7ac884d49369655767e97895b28fae4765dabf17519_640.jpg",
+      "id": "AkjrqvAWjCg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

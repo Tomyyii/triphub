@@ -15,6 +15,7 @@ export interface Viaje{
   transporte: string;
   destino: Destino;
   usuarioId:string;
+  imageURL:string;
 
   presupuesto?: Presupuesto;
   gastos?: Gasto[];

@@ -279,6 +279,49 @@
         </button>
       </div>
 
+     @if (modalCreacion()) {
+
+  <!-- Fondo oscuro -->
+  <div class="fixed inset-0 z-[2000] flex items-center justify-center
+            bg-black/50 p-4 animate-[fadeIn_0.25s_ease-out]">
+
+    <!-- Ventana emergente -->
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-7
+              text-center animate-[modalAppear_0.4s_ease-out]">
+
+      <!-- Icono -->
+      <div class="mx-auto flex items-center justify-center
+            w-16 h-16 rounded-full bg-green-100 mb-4
+            animate-[iconBounce_0.6s_ease-out]">
+
+        <span class="text-3xl text-green-700">✓</span>
+
+      </div>
+
+      <!-- Mensaje -->
+      <h2 class="text-2xl font-bold text-[#355834] mb-3">
+        ¡Viaje creado con exito!
+      </h2>
+
+      <p class="text-gray-600 mb-6">
+        El viaje se creo correctamente.
+      </p>
+
+      <!-- Botón -->
+      <button
+        type="button"
+        (click)="continuar()"
+        class="bg-[#355834] text-white px-8 py-3 rounded-lg
+               font-semibold hover:bg-[#14281D] transition">
+
+        Continuar
+
+      </button>
+
+    </div>
+  </div>
+}
+
     </form>
   </main>
 </div>

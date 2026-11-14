@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Viaje } from '../../shared/interfaces/viaje.interface';
 import { Usuario } from '../../shared/interfaces/usuario.interface';
 import { Observable } from 'rxjs';
@@ -15,6 +15,7 @@ export class TripService {
 
 
   private http = inject(HttpClient);
+
 
 
   obtenerViajes()
@@ -37,6 +38,11 @@ export class TripService {
     return usuario.id
   }
 
+  obtenerViajePorId(id:string)
+  {
+    return this.http.get<Viaje>(`${this.apiUrl}/${id}`)
+  }
+
 
   guardarViaje(viaje:nuevoViaje)
   {
@@ -51,6 +57,17 @@ export class TripService {
       }
     )
   }
+
+  cancelarViaje(id:string)
+  {
+    return this.http.patch<Viaje>(`${this.apiUrl}/${id}`,
+      {
+        estado: 'cancelado'
+      }
+    );
+  }
+
+
 
 
 }
