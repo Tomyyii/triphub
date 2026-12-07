@@ -186,21 +186,41 @@
       "id": "TH_ZIUd_19c"
     },
     {
-      "name": "calafate viaje god",
+      "name": "VIAJE EDITADO",
       "usuarioId": "eMBI3DJd4IE",
-      "transporte": "Avion",
-      "fechaFinalizacion": "2026-11-27",
-      "fechaInicio": "2026-11-13",
+      "transporte": "Tren",
+      "fechaFinalizacion": "2026-11-21",
+      "fechaInicio": "2026-11-20",
       "estado": "activo",
       "destino": {
-        "ciudad": "Calafate",
-        "latitud": -50.34075,
-        "longitud": -72.27682,
+        "ciudad": "Buenos Aires",
+        "latitud": -34.61315,
+        "longitud": -58.37723,
         "pais": "Argentina",
         "id": 3858677
       },
       "imageURL": "https://pixabay.com/get/gf89d36afe458591ee451a346d7c70ac0d7167f392c14021102747990c0fc336de38c40b66883b4bbf55cd7ac884d49369655767e97895b28fae4765dabf17519_640.jpg",
-      "id": "AkjrqvAWjCg"
+      "id": "AkjrqvAWjCg",
+      "listaNecesidades": {
+        "necesidades": []
+      }
+    },
+    {
+      "name": "Camboriu",
+      "usuarioId": "eMBI3DJd4IE",
+      "transporte": "Avion",
+      "fechaFinalizacion": "2027-02-28",
+      "fechaInicio": "2027-02-15",
+      "estado": "activo",
+      "destino": {
+        "ciudad": "Camboriú",
+        "latitud": -26.99056,
+        "longitud": -48.63472,
+        "pais": "Brasil",
+        "id": 3471039
+      },
+      "imageURL": "https://pixabay.com/get/gb01ead2eaec7ecfd500c30c6c2dfefa91ebd2a139a3e43e2fee8fa1b25d84bcca50dccaa25a39e077d3baabc9032bfe0b6cfef625da0085330dcee60c9ec8972_640.jpg",
+      "id": "7h2OeeklCI8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

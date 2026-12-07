@@ -3,6 +3,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Viaje } from '../../shared/interfaces/viaje.interface';
 import { Usuario } from '../../shared/interfaces/usuario.interface';
 import { Observable } from 'rxjs';
+import { ListaNecesidades } from '../../shared/interfaces/listaNecesidades.interface';
 
 type nuevoViaje = Omit<Viaje,'id'>
 
@@ -64,6 +65,22 @@ export class TripService {
       {
         estado: 'cancelado'
       }
+    );
+  }
+
+  guardarLista(id:string, lista:ListaNecesidades)
+  {
+    return this.http.patch<Viaje>(`${this.apiUrl}/${id}`,
+      {
+        listaNecesidades: lista
+      }
+    )
+  }
+
+  actualizarViaje(id:string, cambios: Partial<Viaje>)
+  {
+    return this.http.patch<Viaje>(`${this.apiUrl}/${id}`,
+      cambios
     );
   }
 

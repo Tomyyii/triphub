@@ -1,1 +1,213 @@
-<p>schedulePage works!</p>,
+
+<div class="min-h-screen bg-[#e4c5c5] px-4 py-8">
+
+  <!-- Contenedor principal más angosto -->
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Encabezado -->
+    <div class="mb-6">
+      <h1 class="text-3xl font-bold text-[#355834]">
+        Mi calendario
+      </h1>
+
+      <p class="text-[#6E633D] mt-2">
+        Organizá tus viajes y consultá sus fechas.
+      </p>
+    </div>
+
+    <!-- Calendario -->
+    <div class="bg-white rounded-2xl shadow-lg p-4 md:p-6">
+
+      <!-- Navegación entre meses -->
+      <div class="flex items-center justify-between mb-8 gap-3">
+
+        <button
+          type="button"
+          (click)="mesAnterior()"
+          class="px-3 md:px-4 py-2 rounded-lg bg-[#355834]
+                 text-white hover:bg-[#14281D] transition">
+          Anterior
+        </button>
+
+        <h2 class="text-lg md:text-2xl font-bold text-[#355834] capitalize text-center">
+          {{ mesActual() | date:'MMMM yyyy' }}
+        </h2>
+
+        <button
+          type="button"
+          (click)="mesSiguiente()"
+          class="px-3 md:px-4 py-2 rounded-lg bg-[#355834]
+                 text-white hover:bg-[#14281D] transition">
+          Siguiente
+        </button>
+
+      </div>
+
+      <!-- Días de la semana -->
+      <div class="grid grid-cols-7 gap-1 md:gap-2 mb-2">
+
+        @for (nombre of ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']; track nombre) {
+
+          <div class="text-center font-bold text-[#6E633D] py-2 text-xs md:text-sm">
+            {{ nombre }}
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Cuadrícula de fechas -->
+
+
+<!-- Cuadrícula de fechas -->
+<div class="grid grid-cols-7 gap-1 md:gap-2">
+
+  @for (dia of diaDelMes(); track $index) {
+
+    <!-- Obtenemos todos los viajes de ese día -->
+    @if (obtenerViajesDelDia(dia); as viajesDia) {
+
+      @if (viajesDia.length > 0) {
+
+        <!-- Día con uno o varios viajes -->
+        <div
+          class="group relative min-h-16 md:min-h-24 rounded-lg p-2
+                 border border-[#C2A878] bg-[#355834] text-white
+                 transform-gpu transition-all duration-200
+                 hover:scale-105 hover:z-20 hover:shadow-lg"
+          [class.opacity-50]="dia.getMonth() !== mesActual().getMonth() ||
+                              dia.getFullYear() !== mesActual().getFullYear()">
+
+          <span class="font-semibold">
+            {{ dia | date:'d' }}
+          </span>
+
+          <!-- Indicadores de viajes -->
+          <div class="mt-2 flex flex-wrap gap-1">
+
+            @for (viaje of viajesDia; track viaje.id) {
+              <span
+                class="w-2 h-2 rounded-full bg-white"
+                [title]="viaje.name">
+              </span>
+            }
+
+          </div>
+
+          <!-- Tarjeta flotante con todos los viajes -->
+          <div
+            class="absolute left-1/2 top-full -translate-x-1/2 mt-2
+                   w-60 max-w-[calc(100vw-2rem)]
+                   bg-white text-[#6E633D] rounded-xl shadow-xl
+                   border border-[#C2A878] p-4
+                   opacity-0 invisible
+                   group-hover:opacity-100 group-hover:visible
+                   transition-all duration-200
+                   pointer-events-none z-30">
+
+            <h3 class="font-bold text-[#355834] text-sm mb-3">
+              {{ viajesDia.length }}
+              {{ viajesDia.length === 1 ? 'viaje' : 'viajes' }}
+              en esta fecha
+            </h3>
+
+            <div class="space-y-3">
+
+              @for (viaje of viajesDia; track viaje.id) {
+
+                <div class="border-b border-[#C2A878] pb-2 last:border-0">
+
+                  <p class="font-bold text-sm text-[#355834]">
+                    {{ viaje.name }}
+                  </p>
+
+                  <p class="text-xs mt-1">
+                    <span class="font-semibold">Destino:</span>
+                    {{ viaje.destino.ciudad }}, {{ viaje.destino.pais }}
+                  </p>
+
+                  <p class="text-xs mt-1">
+                    <span class="font-semibold">Desde:</span>
+                    {{ viaje.fechaInicio | date:'dd/MM/yyyy':'UTC' }}
+                  </p>
+
+                  <p class="text-xs">
+                    <span class="font-semibold">Hasta:</span>
+                    {{ viaje.fechaFinalizacion | date:'dd/MM/yyyy':'UTC' }}
+                  </p>
+
+                </div>
+
+              }
+
+            </div>
+
+            <p class="text-xs text-[#355834] font-semibold mt-2">
+              Consultá tus viajes desde Mis viajes
+            </p>
+
+          </div>
+
+        </div>
+
+      } @else {
+
+        <!-- Día libre -->
+        <div
+          class="group relative min-h-16 md:min-h-24 rounded-lg p-2
+                 border border-[#C2A878] bg-[#F1F5F2]
+                 text-[#6E633D] transform-gpu
+                 transition-all duration-200
+                 hover:scale-105 hover:z-10 hover:shadow-lg"
+          [class.opacity-50]="dia.getMonth() !== mesActual().getMonth() ||
+                              dia.getFullYear() !== mesActual().getFullYear()">
+
+          <span class="font-semibold">
+            {{ dia | date:'d' }}
+          </span>
+
+          <div
+            class="absolute left-1/2 top-full -translate-x-1/2 mt-2
+                   w-32 bg-white text-[#6E633D] rounded-lg shadow-lg
+                   border border-[#C2A878] p-3 text-center text-xs
+                   opacity-0 invisible
+                   group-hover:opacity-100 group-hover:visible
+                   transition-all duration-200
+                   pointer-events-none z-30">
+
+            Día libre
+
+          </div>
+
+        </div>
+
+      }
+
+    }
+
+  }
+
+</div>
+
+
+
+      <!-- Referencias -->
+      <div class="flex flex-wrap gap-6 mt-6 pt-5 border-t border-[#C2A878]">
+
+        <div class="flex items-center gap-2">
+          <div class="w-4 h-4 rounded bg-[#F1F5F2] border border-[#C2A878]"></div>
+          <span class="text-sm text-[#6E633D]">Día sin viajes</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="w-4 h-4 rounded bg-[#355834]"></div>
+          <span class="text-sm text-[#6E633D]">Día de viaje</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,1 +1,334 @@
-<p>tripEdit works!</p>,
+
+<div class="min-h-screen bg-[#e4c5c5] px-4 py-8">
+
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Encabezado -->
+    <div class="mb-6">
+      <h1 class="text-3xl font-bold text-[#355834]">
+        Editar viaje
+      </h1>
+
+      <p class="text-[#6E633D] mt-2">
+        Modificá la información de tu viaje y guardá los cambios.
+      </p>
+    </div>
+
+    @if (viajeEditado(); as viaje) {
+
+      <!-- Contenedor principal -->
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+
+        <!-- Imagen del viaje -->
+        <div class="relative h-56 md:h-72">
+
+          <img
+            [src]="viaje.imageURL"
+            alt="Imagen del destino"
+            class="w-full h-full object-cover"
+          >
+
+          <div class="absolute inset-0 bg-black/30"></div>
+
+          <div class="absolute bottom-5 left-6 text-white">
+            <p class="text-sm font-medium">
+              Editando viaje
+            </p>
+
+            <h2 class="text-3xl font-bold">
+              {{ viaje.name }}
+            </h2>
+          </div>
+
+        </div>
+
+        <!-- Formulario -->
+        <div class="p-6 md:p-8">
+
+          <h3 class="text-xl font-bold text-[#355834] mb-6">
+            Información general
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Nombre -->
+            <div class="md:col-span-2">
+
+              <label class="block text-sm font-semibold text-[#6E633D] mb-2">
+                Nombre del viaje
+              </label>
+
+              <input
+                type="text"
+                [value]="viaje.name"
+                (input)="actualizarCampo('name', $any($event.target).value)"
+                class="w-full p-3 rounded-lg border border-[#C2A878]
+                       outline-none focus:ring-2 focus:ring-[#355834]
+                       text-[#14281D]"
+              >
+
+            </div>
+
+            <!-- País -->
+            <div>
+
+              <label class="block text-sm font-semibold text-[#6E633D] mb-2">
+                País de destino
+              </label>
+
+              <input
+                type="text"
+                [value]="busquedaPais()"
+                (input)="buscarPais($any($event.target).value) ; busquedaCiudad.set($any($event.target).value)"
+                class="w-full p-3 rounded-lg border border-[#C2A878]
+                       outline-none focus:ring-2 focus:ring-[#355834]
+                       text-[#14281D]"
+              >
+
+              @if(paises().length > 0)
+              {
+                <div class="max-h-48 overflow-y-auto rounded-xl border border-[#C2A878] bg-white shadow-sm">
+                  @for (pais of paises(); track pais.alpha_2) {
+                  <button
+                    type="button"
+                    (click)="seleccionarPais(pais)"
+                    class="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[#F1F5F2]">
+
+                    <span>{{pais.flag}}</span>
+                    <span>{{pais.name}}</span>
+                  </button>
+                }
+                  </div>
+              }
+
+            </div>
+
+            <!-- Ciudad -->
+            <div>
+
+              <label class="block text-sm font-semibold text-[#6E633D] mb-2">
+                Ciudad de destino
+              </label>
+
+              <input
+                type="text"
+                [value]="busquedaCiudad()"
+                (input)="buscarCiudades($any($event.target).value) ; busquedaCiudad.set($any($event.target).value)"
+                class="w-full p-3 rounded-lg border border-[#C2A878]
+                       outline-none focus:ring-2 focus:ring-[#355834]
+                       text-[#14281D]"
+              >
+
+              @if (ciudades().length > 0) {
+                <div class="max-h-48 overflow-y-auto rounded-xl border border-[#C2A878] bg-white shadow-sm">
+
+                @for (ciudad of ciudades(); track ciudad.id) {
+                <button
+                  type="button"
+                  (click)="seleccionarCiudad(ciudad)"
+                  class="w-full px-4 py-3 text-left transition hover:bg-[#F1F5F2]"
+                >
+                <span class="block font-medium text-[#355834]">
+                  {{ ciudad.name }}
+                </span>
+
+                <span class="text-sm text-[#6E633D]">
+                  {{ ciudad.admin1 || ciudad.country }}
+                </span>
+                </button>
+              }
+
+      </div>
+    }
+
+            </div>
+
+            <!-- Fecha inicio -->
+            <div>
+
+              <label class="block text-sm font-semibold text-[#6E633D] mb-2">
+                Fecha de inicio
+              </label>
+
+              <input
+                type="date"
+                [value]="viaje.fechaInicio"
+                (input)="actualizarCampo('fechaInicio', $any($event.target).value)"
+                class="w-full p-3 rounded-lg border border-[#C2A878]
+                       outline-none focus:ring-2 focus:ring-[#355834]
+                       text-[#14281D]"
+              >
+
+            </div>
+
+            <!-- Fecha finalización -->
+            <div>
+
+              <label class="block text-sm font-semibold text-[#6E633D] mb-2">
+                Fecha de finalización
+              </label>
+
+              <input
+                type="date"
+                [min]="viaje.fechaInicio"
+                [value]="viaje.fechaFinalizacion"
+                (input)="actualizarCampo('fechaFinalizacion', $any($event.target).value)"
+                class="w-full p-3 rounded-lg border border-[#C2A878]
+                       outline-none focus:ring-2 focus:ring-[#355834]
+                       text-[#14281D]"
+              >
+
+            </div>
+
+            <!-- Transporte -->
+            <div class="md:col-span-2">
+
+              <label class="block text-sm font-semibold text-[#6E633D] mb-2">
+                Medio de transporte
+              </label>
+
+              <select
+                [value]="viaje.transporte"
+                (change)="actualizarCampo('transporte', $any($event.target).value)"
+                class="w-full p-3 rounded-lg border border-[#C2A878]
+                       outline-none focus:ring-2 focus:ring-[#355834]
+                       text-[#14281D] bg-white"
+              >
+
+                <option value="Avión">Avión</option>
+                <option value="Tren">Tren</option>
+                <option value="Barco">Barco</option>
+                <option value="Auto">Auto</option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+          <!-- Información adicional -->
+          <div class="mt-8 border-t border-[#C2A878] pt-6">
+
+            <h3 class="text-xl font-bold text-[#355834] mb-4">
+              Información del viaje
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+              <div class="bg-[#F1F5F2] p-4 rounded-xl">
+                <p class="text-sm text-gray-500">
+                  Estado del viaje
+                </p>
+
+                <p class="font-semibold text-[#355834] mt-1">
+                  {{ viaje.estado }}
+                </p>
+              </div>
+
+              <div class="bg-[#F1F5F2] p-4 rounded-xl">
+                <p class="text-sm text-gray-500">
+                  Identificador
+                </p>
+
+                <p class="font-semibold text-[#355834] mt-1">
+                  {{ viaje.id }}
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Botones -->
+          <div class="flex flex-col-reverse sm:flex-row
+                      justify-end gap-3 mt-8">
+
+            <button
+              type="button"
+              (click)="descartarCambios()"
+              class="px-6 py-3 rounded-lg border border-[#C2A878]
+                     text-[#6E633D] font-semibold
+                     hover:bg-[#F1F5F2] transition"
+            >
+              Descartar cambios
+            </button>
+
+            <button
+              type="button"
+              (click)="guardarCambios()"
+              class="px-6 py-3 rounded-lg bg-[#355834]
+                     text-white font-semibold
+                     hover:bg-[#14281D] transition"
+            >
+              Guardar cambios
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    } @else {
+
+      <!-- Carga -->
+      <div class="bg-white rounded-2xl p-8 text-center shadow-md">
+        <p class="text-[#355834] font-semibold">
+          Cargando información del viaje...
+        </p>
+      </div>
+
+    }
+
+
+    @if (modalCambios()) {
+
+  <!-- Fondo oscuro -->
+  <div class="fixed inset-0 z-50 flex items-center justify-center
+            bg-black/50 p-4 animate-[fadeIn_0.25s_ease-out]">
+
+    <!-- Ventana emergente -->
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-7
+              text-center animate-[modalAppear_0.4s_ease-out]">
+
+      <!-- Icono -->
+      <div class="mx-auto flex items-center justify-center
+            w-16 h-16 rounded-full bg-green-100 mb-4
+            animate-[iconBounce_0.6s_ease-out]">
+
+        <span class="text-3xl text-green-700">✓</span>
+
+      </div>
+
+      <!-- Mensaje -->
+      <h2 class="text-2xl font-bold text-[#355834] mb-3">
+        ¡Viaje guardado!
+      </h2>
+
+      <p class="text-gray-600 mb-6">
+        El viaje se guardo con exito.
+      </p>
+
+      <!-- Botón -->
+      <button
+        type="button"
+        (click)="continuar()"
+        class="bg-[#355834] text-white px-8 py-3 rounded-lg
+               font-semibold hover:bg-[#14281D] transition">
+
+        Continuar
+
+      </button>
+
+    </div>
+  </div>
+
+}
+
+
+  </div>
+
+
+
+</div>
+

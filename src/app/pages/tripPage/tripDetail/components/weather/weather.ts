@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'app-expenses',
+  selector: 'app-weather',
   imports: [],
-  templateUrl: './expenses.html',
+  templateUrl: './weather.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Expenses {}
+export class Weather {}

@@ -1,1 +1,158 @@
-<p>needsList works!</p>,
+
+<div class="max-w-3xl mx-auto p-6 bg-white rounded-2xl shadow-md">
+
+  <!-- Encabezado -->
+  <h1 class="text-2xl font-bold text-[#355834]">
+    Lista de necesidades
+  </h1>
+
+  <p class="text-gray-500 mt-2">
+    Organizá todo lo que necesitás llevar a tu viaje.
+  </p>
+
+  <!-- Lista de elementos -->
+  <div class="mt-6 space-y-3">
+
+    @for (item of lista(); track $index) {
+      <div class="flex items-center justify-between
+                  bg-[#F1F5F2] p-4 rounded-lg">
+
+        <div class="flex items-center gap-3">
+          <input
+            type="checkbox"
+            [checked]="item.completado"
+            (change)="cambiarEstado($index)"
+            class="w-5 h-5 accent-[#355834]"
+          >
+
+          <span
+            [class.line-through]="item.completado"
+            [class.text-gray-400]="item.completado"
+            class="text-[#14281D]">
+            {{ item.descripcion }}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          (click)="eliminarItem($index)"
+          class="text-red-500 hover:text-red-700">
+          Eliminar
+        </button>
+
+      </div>
+    } @empty {
+      <p class="text-gray-500 text-center py-6">
+        Todavía no agregaste ningún elemento.
+      </p>
+    }
+
+  </div>
+
+  <!-- Botón para mostrar formulario -->
+  <button
+    type="button"
+    (click)="mostrarFormulario.set(!mostrarFormulario())"
+    class="mt-6 w-full bg-[#355834] text-white py-3
+           rounded-lg font-semibold hover:bg-[#14281D] transition">
+
+    + Agregar item
+
+  </button>
+
+  <!-- Formulario para agregar -->
+  @if (mostrarFormulario()) {
+    <div class="mt-4 p-4 bg-[#F1F5F2] rounded-xl">
+
+      <label class="block font-semibold text-[#355834] mb-2">
+        Descripción del elemento
+      </label>
+
+      <input
+        type="text"
+        [value]="nuevoItem()"
+        (input)="nuevoItem.set($any($event.target).value)"
+        placeholder="Ej. Cargador de celular"
+        class="w-full p-3 rounded-lg border border-[#C2A878]
+               outline-none focus:ring-2 focus:ring-[#355834]"
+      >
+
+      <div class="flex justify-end gap-3 mt-4">
+
+        <button
+          type="button"
+          (click)="mostrarFormulario.set(false)"
+          class="px-4 py-2 text-gray-600">
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          (click)="agregarItem()"
+          [disabled]="!nuevoItem().trim()"
+          class="px-5 py-2 bg-[#355834] text-white rounded-lg
+                 disabled:opacity-50">
+          Agregar
+        </button>
+
+      </div>
+    </div>
+  }
+
+
+  <button
+  type="button"
+  (click)="guardarListaViaje()"
+  class="mt-6 w-full bg-[#355834] text-white py-3
+         rounded-lg font-semibold hover:bg-[#14281D] transition">
+
+  Guardar lista
+
+  </button>
+
+  @if (modalCreacion()) {
+
+  <!-- Fondo oscuro -->
+  <div class="fixed inset-0 z-50 flex items-center justify-center
+            bg-black/50 p-4 animate-[fadeIn_0.25s_ease-out]">
+
+    <!-- Ventana emergente -->
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-7
+              text-center animate-[modalAppear_0.4s_ease-out]">
+
+      <!-- Icono -->
+      <div class="mx-auto flex items-center justify-center
+            w-16 h-16 rounded-full bg-green-100 mb-4
+            animate-[iconBounce_0.6s_ease-out]">
+
+        <span class="text-3xl text-green-700">✓</span>
+
+      </div>
+
+      <!-- Mensaje -->
+      <h2 class="text-2xl font-bold text-[#355834] mb-3">
+        ¡Lista de necesidades guardada!
+      </h2>
+
+      <p class="text-gray-600 mb-6">
+        La lista se guardo correctamente.
+      </p>
+
+      <!-- Botón -->
+      <button
+        type="button"
+        (click)="continuar()"
+        class="bg-[#355834] text-white px-8 py-3 rounded-lg
+               font-semibold hover:bg-[#14281D] transition">
+
+        Continuar
+
+      </button>
+
+    </div>
+  </div>
+
+}
+
+</div>
+
